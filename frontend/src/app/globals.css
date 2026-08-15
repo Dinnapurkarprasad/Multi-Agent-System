@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- tokens */
+/* Warm off-white paper, ink instead of pure black, a single amber accent.
+   Grey-on-grey is what made the first pass feel flat. */
+:root {
+  --paper: #faf8f5;
+  --surface: #ffffff;
+  --raised: #f3efe9;
+  --ink: #1a1815;
+  --muted: #6b655c;
+  --faint: #a8a094;
+  --line: #e4ded4;
+  --accent: #a8632a;
+  --accent-soft: #f0e2d4;
+  --accent-text: #8f5423;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131211;
+    --surface: #1a1817;
+    --raised: #232120;
+    --ink: #ede9e3;
+    --muted: #9c948a;
+    --faint: #6b645b;
+    --line: #2c2927;
+    --accent: #d99358;
+    --accent-soft: #2e2419;
+    --accent-text: #e2a670;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-reading: var(--font-reading);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Scrollbars, so the sidebar doesn't get a chunky OS bar through it. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------ utilities */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+/* Faint paper grain. Pure flat fills are what read as "template". */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Resize handle for the draggable sidebar. */
+.resizer {
+  position: relative;
+  width: 5px;
+  cursor: col-resize;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background 0.15s;
+}
+.resizer::after {
+  content: "";
+  position: absolute;
+  inset: 0 2px;
+  background: var(--line);
+}
+.resizer:hover::after,
+.resizer[data-dragging="true"]::after {
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------- report body */
+/* Tailwind's preflight strips heading sizes, list markers and table borders,
+   so markdown output needs all of it put back explicitly. */
+.report {
+  font-family: var(--font-reading), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.report h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.report h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.report h3 {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin: 2rem 0 0.6rem;
+}
+
+.report p {
+  margin-bottom: 1.15rem;
+}
+
+/* Drop-cap on the opening paragraph — cheap, and instantly reads as editorial. */
+.report > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 0.06em 0.09em 0 0;
+  color: var(--accent-text);
+}
+
+.report ul,
+.report ol {
+  margin: 0 0 1.15rem 1.3rem;
+}
+.report ul {
+  list-style: disc;
+}
+.report ol {
+  list-style: decimal;
+}
+.report li {
+  margin-bottom: 0.45rem;
+  padding-left: 0.3rem;
+}
+.report li::marker {
+  color: var(--faint);
+}
+
+.report blockquote {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--muted);
+  border-left: 2px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 0 0 2rem;
+}
+
+.report strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.report a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.report a:hover {
+  background: var(--accent-soft);
+}
+
+.report code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+
+.report hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+/* Tables are the whole point of remark-gfm. */
+.report .table-scroll {
+  overflow-x: auto;
+  margin: 0 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.report thead {
+  background: var(--raised);
+}
+.report th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+.report td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.report tbody tr:hover {
+  background: var(--raised);
+}
+.report td:first-child {
+  font-weight: 550;
+}

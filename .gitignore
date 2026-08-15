@@ -1,0 +1,29 @@
+# --- secrets ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- python ----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- generated output ------------------------------------------------------
+report.md
+
+# --- node / next (frontend has its own too, this is belt and braces) --------
+node_modules/
+.next/
+out/
+.vercel/
+
+# --- editors / os ----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
